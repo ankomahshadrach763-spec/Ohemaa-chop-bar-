@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ohemaa Chopbar – Ofankor Barrier, Accra</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --green:#1a6b3a;--green-light:#e8f5ee;--orange:#c8360c;--orange-light:#fff3ef;
+  --gold:#d4a017;--dark:#1a1a1a;--gray:#6b7280;--light:#f9f7f4;--white:#fff;
+  --radius:12px;--shadow:0 2px 16px rgba(0,0,0,0.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--light);color:var(--dark);line-height:1.6}
+h1,h2,h3{font-family:'Playfair Display',serif}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+
+/* NAV */
+nav{background:var(--white);border-bottom:1px solid #eee;position:sticky;top:0;z-index:100;box-shadow:0 1px 8px rgba(0,0,0,0.06)}
+.nav-inner{max-width:1100px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:64px}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--green)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:.9rem;font-weight:500;color:var(--gray);transition:color .2s}
+.nav-links a:hover{color:var(--green)}
+.nav-badge{font-size:.75rem;background:var(--green);color:#fff;padding:2px 8px;border-radius:20px;margin-left:4px}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#0d3d21 0%,#1a6b3a 60%,#2d9455 100%);color:#fff;padding:5rem 1.5rem 4rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url('https://www.imperialrecipes.com/wp-content/uploads/2023/10/Ghanaian-Light-Soup-with-Fufu.jpg') center/cover;opacity:.13}
+.hero-inner{position:relative;max-width:700px;margin:0 auto}
+.hero-tag{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:5px 16px;font-size:.82rem;margin-bottom:1.5rem;letter-spacing:.05em}
+.hero h1{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:900;line-height:1.1;margin-bottom:1rem}
+.hero p{font-size:1.1rem;opacity:.85;margin-bottom:2rem;max-width:500px;margin-left:auto;margin-right:auto}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.6rem;border-radius:8px;font-weight:600;font-size:.95rem;cursor:pointer;border:none;transition:all .2s}
+.btn-white{background:#fff;color:var(--green)}
+.btn-white:hover{background:#f0faf4}
+.btn-outline{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+.btn-outline:hover{background:rgba(255,255,255,.1)}
+.hero-pills{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-top:2rem;opacity:.8;font-size:.85rem}
+.hero-pills span{background:rgba(255,255,255,.12);border-radius:20px;padding:4px 12px}
+
+/* SECTIONS */
+section{padding:4rem 1.5rem}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-label{font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:.5rem}
+.section-title{font-size:clamp(1.8rem,3vw,2.6rem);margin-bottom:1rem;color:var(--dark)}
+.section-sub{color:var(--gray);max-width:520px;margin-bottom:2.5rem}
+
+/* MENU */
+#menu{background:var(--white)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.25rem}
+.menu-card{background:var(--light);border-radius:var(--radius);overflow:hidden;border:1px solid #eee;transition:transform .2s,box-shadow .2s}
+.menu-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.menu-card-img{height:160px;object-fit:cover;width:100%}
+.menu-card-body{padding:1rem}
+.menu-card-name{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-bottom:.25rem}
+.menu-card-desc{font-size:.85rem;color:var(--gray);margin-bottom:.75rem}
+.menu-card-footer{display:flex;align-items:center;justify-content:space-between}
+.menu-price{font-weight:700;color:var(--green);font-size:1rem}
+.menu-tag{font-size:.72rem;background:var(--green-light);color:var(--green);padding:2px 8px;border-radius:20px;font-weight:600}
+
+/* ORDER */
+#order{background:var(--light)}
+.order-layout{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+@media(max-width:768px){.order-layout{grid-template-columns:1fr}}
+.order-builder{background:var(--white);border-radius:var(--radius);padding:1.75rem;box-shadow:var(--shadow)}
+.order-builder h3{font-size:1.3rem;margin-bottom:1.25rem}
+.step-label{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:.5rem}
+.item-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1.25rem}
+.item-btn{padding:.6rem .9rem;border:1.5px solid #e0e0e0;border-radius:8px;background:#fff;cursor:pointer;font-size:.85rem;font-weight:500;transition:all .2s;text-align:left}
+.item-btn.selected{border-color:var(--green);background:var(--green-light);color:var(--green)}
+.order-summary{background:var(--green-light);border-radius:var(--radius);padding:1.25rem;margin-bottom:1rem}
+.order-summary h4{font-size:.9rem;font-weight:700;margin-bottom:.5rem;color:var(--green)}
+.order-summary p{font-size:.88rem;color:#444;margin-bottom:.25rem}
+.order-total{font-weight:700;font-size:1rem;color:var(--green);margin-top:.5rem}
+.btn-wa{background:#25d366;color:#fff;width:100%;justify-content:center;font-size:1rem;padding:1rem}
+.btn-wa:hover{background:#1ead54}
+
+/* AI CHAT */
+#ai-chat{background:var(--white)}
+.chat-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:2rem;align-items:start}
+@media(max-width:768px){.chat-layout{grid-template-columns:1fr}}
+.chat-intro{padding-top:.5rem}
+.chat-intro h2{font-size:1.8rem;margin-bottom:1rem}
+.chat-intro p{color:var(--gray);margin-bottom:1rem;font-size:.95rem}
+.chat-features{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.chat-features li{display:flex;align-items:center;gap:.6rem;font-size:.9rem;color:#444}
+.chat-features li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0}
+.chat-box{background:var(--light);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid #eee}
+.chat-header{background:var(--green);color:#fff;padding:1rem 1.25rem;display:flex;align-items:center;gap:.75rem}
+.chat-avatar{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.chat-header-info strong{display:block;font-size:.95rem}
+.chat-header-info span{font-size:.78rem;opacity:.8}
+.online-dot{width:8px;height:8px;background:#4ade80;border-radius:50%;display:inline-block;margin-right:4px}
+.chat-messages{height:340px;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.75rem}
+.msg{max-width:80%;padding:.7rem 1rem;border-radius:12px;font-size:.88rem;line-height:1.5}
+.msg-bot{background:#fff;border:1px solid #eee;align-self:flex-start;border-bottom-left-radius:4px}
+.msg-user{background:var(--green);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.msg-time{font-size:.7rem;opacity:.6;margin-top:.3rem}
+.typing{display:flex;gap:4px;align-items:center;padding:.7rem 1rem;background:#fff;border:1px solid #eee;border-radius:12px;border-bottom-left-radius:4px;align-self:flex-start;width:60px}
+.typing span{width:7px;height:7px;background:var(--gray);border-radius:50%;animation:bounce .9s infinite}
+.typing span:nth-child(2){animation-delay:.15s}
+.typing span:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.chat-input-row{display:flex;gap:.5rem;padding:.75rem;border-top:1px solid #eee;background:#fff}
+.chat-input-row input{flex:1;border:1px solid #e0e0e0;border-radius:8px;padding:.65rem 1rem;font-size:.9rem;font-family:'DM Sans',sans-serif;outline:none}
+.chat-input-row input:focus{border-color:var(--green)}
+.chat-send{background:var(--green);color:#fff;border:none;border-radius:8px;padding:.65rem 1rem;cursor:pointer;font-size:.9rem;font-weight:600;transition:background .2s}
+.chat-send:hover{background:#155c30}
+.chat-send:disabled{opacity:.5;cursor:not-allowed}
+.quick-replies{display:flex;gap:.5rem;flex-wrap:wrap;padding:.5rem .75rem;border-top:1px solid #f0f0f0}
+.qr{font-size:.78rem;background:var(--green-light);color:var(--green);border:1px solid #c3e6d0;border-radius:20px;padding:4px 10px;cursor:pointer;font-weight:500;transition:background .2s}
+.qr:hover{background:#c3e6d0}
+
+/* ABOUT */
+#about{background:var(--light)}
+.about-layout{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+@media(max-width:768px){.about-layout{grid-template-columns:1fr}}
+.about-img{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.about-img img{width:100%;height:340px;object-fit:cover}
+.stats-row{display:flex;gap:1.5rem;margin-top:1.5rem;flex-wrap:wrap}
+.stat{text-align:center;background:var(--white);border-radius:10px;padding:.75rem 1.25rem;box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.stat-num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--green)}
+.stat-label{font-size:.78rem;color:var(--gray)}
+
+/* CONTACT */
+#contact{background:var(--white)}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.25rem}
+.contact-card{background:var(--light);border-radius:var(--radius);padding:1.25rem;text-align:center;border:1px solid #eee}
+.contact-icon{font-size:1.8rem;margin-bottom:.5rem}
+.contact-label{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gray);margin-bottom:.25rem}
+.contact-val{font-size:.9rem;font-weight:600;color:var(--dark)}
+.contact-val a{color:var(--green)}
+
+/* FOOTER */
+footer{background:var(--dark);color:#ccc;text-align:center;padding:2rem 1.5rem;font-size:.85rem}
+footer strong{color:#fff}
+
+/* ADMIN */
+#admin-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;align-items:center;justify-content:center}
+#admin-overlay.show{display:flex}
+.admin-box{background:#fff;border-radius:var(--radius);padding:2rem;max-width:400px;width:90%;text-align:center}
+.admin-box h3{margin-bottom:1rem;font-size:1.3rem}
+.admin-box input{width:100%;border:1.5px solid #ddd;border-radius:8px;padding:.7rem 1rem;font-size:1rem;margin-bottom:.75rem;outline:none}
+.admin-box input:focus{border-color:var(--green)}
+.admin-err{color:#c8360c;font-size:.85rem;margin-bottom:.75rem;display:none}
+
+/* SCROLLBAR */
+.chat-messages::-webkit-scrollbar{width:4px}
+.chat-messages::-webkit-scrollbar-thumb{background:#ddd;border-radius:2px}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">🇬🇭 Ohemaa Chopbar</a>
+    <ul class="nav-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#order">Order</a></li>
+      <li><a href="#ai-chat">AI Assistant <span class="nav-badge">New</span></a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#" onclick="openAdmin()">Admin</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">🇬🇭 Authentic Ghanaian Cuisine · Ofankor Barrier</div>
+    <h1>Taste the Real Ghana.</h1>
+    <p>Home of the finest fufu, banku & Ghanaian delicacies. Cooked fresh with love, served with soul.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/233559382161?text=Hello%20Ohemaa%20Chopbar%2C%20I%20would%20like%20to%20place%20an%20order!" class="btn btn-white">🛒 Order on WhatsApp</a>
+      <a href="#menu" class="btn btn-outline">View Menu</a>
+    </div>
+    <div class="hero-pills">
+      <span>🔥 Fresh Daily</span>
+      <span>🥣 Fufu · Banku · Amotuo</span>
+      <span>🥩 Goat · Cow · Chicken · Fish</span>
+      <span>📍 Ofankor Barrier</span>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="section-inner">
+    <div class="section-label">Our Menu</div>
+    <h2 class="section-title">What We Serve</h2>
+    <p class="section-sub">Every dish cooked fresh daily with authentic Ghanaian ingredients.</p>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <img class="menu-card-img" src="https://www.imperialrecipes.com/wp-content/uploads/2023/10/Ghanaian-Light-Soup-with-Fufu.jpg" alt="Fufu with Light Soup"/>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Fufu with Light Soup</div>
+          <div class="menu-card-desc">Smooth pounded fufu served with rich, spiced light soup. Add your choice of protein.</div>
+          <div class="menu-card-footer"><span class="menu-price">GH₵ 40</span><span class="menu-tag">Popular</span></div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img class="menu-card-img" src="https://www.africanbites.com/wp-content/uploads/2014/07/Ghanaian-Banku-and-Tilapia.jpg" alt="Banku and Tilapia"/>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Banku with Tilapia</div>
+          <div class="menu-card-desc">Fermented banku paired with grilled tilapia and pepper sauce. A classic combo.</div>
+          <div class="menu-card-footer"><span class="menu-price">GH₵ 45</span><span class="menu-tag">Best Seller</span></div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img class="menu-card-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Banku_with_okra_stew.jpg/640px-Banku_with_okra_stew.jpg" alt="Banku with Okro Stew"/>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Banku with Okro Stew</div>
+          <div class="menu-card-desc">Soft banku served with our thick, flavourful okro stew and your choice of protein.</div>
+          <div class="menu-card-footer"><span class="menu-price">GH₵ 35</span><span class="menu-tag">Fresh</span></div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img class="menu-card-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Fufu_and_groundnut_soup.jpg/640px-Fufu_and_groundnut_soup.jpg" alt="Amotuo with Groundnut Soup"/>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Amotuo with Groundnut Soup</div>
+          <div class="menu-card-desc">Soft rice balls in a rich, creamy groundnut soup. Pure comfort in a bowl.</div>
+          <div class="menu-card-footer"><span class="menu-price">GH₵ 40</span><span class="menu-tag">Chef's Pick</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER BUILDER -->
+<section id="order">
+  <div class="section-inner">
+    <div class="section-label">Place Your Order</div>
+    <h2 class="section-title">Build Your Meal</h2>
+    <p class="section-sub">Pick your base and protein, then send your order straight to us on WhatsApp.</p>
+    <div class="order-layout">
+      <div class="order-builder">
+        <div class="step-label">Step 1 — Choose your base</div>
+        <div class="item-grid" id="bases-grid"></div>
+        <div class="step-label">Step 2 — Choose your protein</div>
+        <div class="item-grid" id="proteins-grid"></div>
+        <div class="order-summary" id="order-summary" style="display:none">
+          <h4>Your Order</h4>
+          <p id="summary-base"></p>
+          <p id="summary-protein"></p>
+          <div class="order-total" id="summary-total"></div>
+        </div>
+        <p id="order-hint" style="font-size:.85rem;color:var(--gray);margin-bottom:1rem;">Select at least a base and a protein to place your order.</p>
+        <a id="wa-order-btn" href="#" class="btn btn-wa" style="display:none;" target="_blank">📲 Send Order on WhatsApp</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1.25rem;">
+        <img src="https://www.africanbites.com/wp-content/uploads/2014/07/Ghanaian-Banku-and-Tilapia.jpg" style="border-radius:var(--radius);height:240px;object-fit:cover;width:100%;" alt="Banku and tilapia"/>
+        <div style="background:var(--green-light);border-radius:var(--radius);padding:1.25rem;border:1px solid #c3e6d0;">
+          <div style="font-weight:700;color:var(--green);margin-bottom:.5rem;">📲 WhatsApp Ordering</div>
+          <p style="font-size:.88rem;color:#444;">Build your order here, then tap the button to send it directly to us on WhatsApp. We'll confirm within minutes!</p>
+          <p style="font-size:.85rem;color:var(--gray);margin-top:.5rem;">📞 0559 382 161</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI CHAT ASSISTANT -->
+<section id="ai-chat">
+  <div class="section-inner">
+    <div class="chat-layout">
+      <div class="chat-intro">
+        <div class="section-label">AI Assistant</div>
+        <h2 class="section-title" style="font-size:1.9rem;">Got questions? Ask our AI!</h2>
+        <p>Our smart assistant knows everything about Ohemaa Chopbar — menu, prices, hours, and more. Get instant answers anytime.</p>
+        <ul class="chat-features">
+          <li>Ask about today's menu and prices</li>
+          <li>Find out our opening hours</li>
+          <li>Learn about pickup and ordering</li>
+          <li>Get meal recommendations</li>
+          <li>Any question about our chopbar</li>
+        </ul>
+        <p style="margin-top:1.25rem;font-size:.85rem;color:var(--gray);">Powered by Claude AI · Available 24/7</p>
+      </div>
+      <div class="chat-box">
+        <div class="chat-header">
+          <div class="chat-avatar">🍲</div>
+          <div class="chat-header-info">
+            <strong>Ohemaa Chopbar Assistant</strong>
+            <span><span class="online-dot"></span>Online now</span>
+          </div>
+        </div>
+        <div class="quick-replies">
+          <span class="qr" onclick="quickReply('What is on your menu today?')">Today's menu</span>
+          <span class="qr" onclick="quickReply('What are your opening hours?')">Opening hours</span>
+          <span class="qr" onclick="quickReply('Do you offer delivery?')">Delivery?</span>
+          <span class="qr" onclick="quickReply('What is your most popular dish?')">Most popular</span>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+          <div class="msg msg-bot">
+            Akwaaba! 👋 Welcome to Ohemaa Chopbar! I'm your assistant — ask me anything about our menu, prices, hours, or how to order. How can I help you today?
+            <div class="msg-time">Just now</div>
+          </div>
+        </div>
+        <div class="chat-input-row">
+          <input id="chat-input" type="text" placeholder="Ask about menu, prices, hours..." onkeydown="if(event.key==='Enter')sendChat()"/>
+          <button class="chat-send" id="chat-send-btn" onclick="sendChat()">Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-layout">
+      <div>
+        <div class="section-label">About Us</div>
+        <h2 class="section-title">Ohemaa Chopbar — Where Tradition Meets Taste</h2>
+        <p style="color:var(--gray);margin-bottom:1rem;">We are a proudly Ghanaian chopbar located at the heart of Ofankor Barrier. Our mission is simple: serve the most authentic, flavourful Ghanaian meals made from fresh ingredients every single day.</p>
+        <p style="color:var(--gray);">Whether you're craving a steaming bowl of fufu with light soup, banku and tilapia, or a hearty plate of amotuo — Ohemaa Chopbar is your home away from home.</p>
+        <div class="stats-row">
+          <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Fresh Daily</div></div>
+          <div class="stat"><div class="stat-num">9+</div><div class="stat-label">Menu Items</div></div>
+          <div class="stat"><div class="stat-num">🇬🇭</div><div class="stat-label">Authentic</div></div>
+        </div>
+      </div>
+      <div class="about-img">
+        <img src="https://www.imperialrecipes.com/wp-content/uploads/2023/10/Ghanaian-Light-Soup-with-Fufu.jpg" alt="Ghanaian food"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">Find Us</h2>
+    <p class="section-sub">We're easy to find at Ofankor Barrier, Accra. Come visit us!</p>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-icon">📍</div>
+        <div class="contact-label">Location</div>
+        <div class="contact-val">Ofankor Barrier, Accra, Ghana</div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📞</div>
+        <div class="contact-label">Phone / WhatsApp</div>
+        <div class="contact-val"><a href="tel:+233559382161">0559 382 161</a></div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">🕐</div>
+        <div class="contact-label">Opening Hours</div>
+        <div class="contact-val">Daily 9am – 8pm</div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📸</div>
+        <div class="contact-label">Instagram</div>
+        <div class="contact-val"><a href="https://instagram.com/ohemaachopbar" target="_blank">@ohemaachopbar</a></div>
+      </div>
+    </div>
+    <div style="margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap;">
+      <a href="https://wa.me/233559382161" class="btn" style="background:#25d366;color:#fff;border:none;">💬 WhatsApp Us</a>
+      <a href="https://maps.google.com/?q=Ofankor+Barrier+Accra+Ghana" target="_blank" class="btn" style="background:var(--green);color:#fff;border:none;">🗺 Open in Maps</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Ohemaa Chopbar</strong><br/>
+  📍 Ofankor Barrier, Accra &nbsp;·&nbsp; 📞 0559 382 161<br/>
+  <span style="margin-top:.5rem;display:block;opacity:.6;">© 2025 Ohemaa Chopbar. All rights reserved.</span>
+</footer>
+
+<!-- ADMIN OVERLAY -->
+<div id="admin-overlay">
+  <div class="admin-box">
+    <h3>🔐 Admin Panel</h3>
+    <p style="font-size:.85rem;color:#666;margin-bottom:1rem;">Staff access only</p>
+    <input type="password" id="admin-pw" placeholder="Password" onkeydown="if(event.key==='Enter')checkAdmin()"/>
+    <div class="admin-err" id="admin-err">Incorrect password. Try again.</div>
+    <button class="btn" style="background:var(--green);color:#fff;border:none;width:100%;justify-content:center;" onclick="checkAdmin()">Sign In</button>
+    <br/><br/>
+    <a href="#" onclick="closeAdmin()" style="font-size:.85rem;color:var(--gray);">← Back to website</a>
+  </div>
+</div>
+
+<script>
+// ── ORDER BUILDER ──────────────────────────────────────
+const bases = [
+  {name:'Fufu with Light Soup',price:40},
+  {name:'Banku with Okro Stew',price:35},
+  {name:'Amotuo with Groundnut Soup',price:40},
+  {name:'Banku with Pepper Sauce',price:30},
+];
+const proteins = [
+  {name:'Goat Meat',price:15},
+  {name:'Cow Meat',price:15},
+  {name:'Chicken',price:18},
+  {name:'Tilapia (whole)',price:20},
+  {name:'Fish (smoked)',price:12},
+];
+
+let selBase=null, selProteins=[];
+
+function renderOrderBuilder(){
+  const bg = document.getElementById('bases-grid');
+  const pg = document.getElementById('proteins-grid');
+  bg.innerHTML = bases.map((b,i)=>`<button class="item-btn${selBase===i?' selected':''}" onclick="selectBase(${i})">${b.name}<br/><span style="font-size:.78rem;color:var(--green);font-weight:700;">GH₵${b.price}</span></button>`).join('');
+  pg.innerHTML = proteins.map((p,i)=>`<button class="item-btn${selProteins.includes(i)?' selected':''}" onclick="toggleProtein(${i})">${p.name}<br/><span style="font-size:.78rem;color:var(--green);font-weight:700;">+GH₵${p.price}</span></button>`).join('');
+  updateOrderSummary();
+}
+
+function selectBase(i){selBase=i;renderOrderBuilder();}
+function toggleProtein(i){
+  const idx=selProteins.indexOf(i);
+  if(idx>-1) selProteins.splice(idx,1); else selProteins.push(i);
+  renderOrderBuilder();
+}
+
+function updateOrderSummary(){
+  const hasBase=selBase!==null, hasProtein=selProteins.length>0;
+  const summary=document.getElementById('order-summary');
+  const hint=document.getElementById('order-hint');
+  const waBtn=document.getElementById('wa-order-btn');
+  if(hasBase&&hasProtein){
+    const b=bases[selBase];
+    const ps=selProteins.map(i=>proteins[i]);
+    const total=b.price+ps.reduce((s,p)=>s+p.price,0);
+    document.getElementById('summary-base').textContent='Base: '+b.name+' (GH₵'+b.price+')';
+    document.getElementById('summary-protein').textContent='Protein: '+ps.map(p=>p.name).join(', ')+' (+GH₵'+ps.reduce((s,p)=>s+p.price,0)+')';
+    document.getElementById('summary-total').textContent='Total: GH₵'+total;
+    const msg=`Hello Ohemaa Chopbar! I would like to order:\n- ${b.name}\n- Protein: ${ps.map(p=>p.name).join(', ')}\nTotal: GH₵${total}\n\nPlease confirm my order. Thank you!`;
+    waBtn.href='https://wa.me/233559382161?text='+encodeURIComponent(msg);
+    summary.style.display='block'; hint.style.display='none'; waBtn.style.display='flex';
+  } else {
+    summary.style.display='none'; hint.style.display='block'; waBtn.style.display='none';
+  }
+}
+
+renderOrderBuilder();
+
+// ── AI CHAT ────────────────────────────────────────────
+const SYSTEM = `You are the friendly AI assistant for Ohemaa Chopbar, a Ghanaian chopbar at Ofankor Barrier, Accra.
+
+Business info:
+- Menu: Fufu with light soup (GH₵40), Banku with tilapia (GH₵45), Banku with okro stew (GH₵35), Amotuo with groundnut soup (GH₵40)
+- Proteins: Goat meat (+GH₵15), Cow meat (+GH₵15), Chicken (+GH₵18), Tilapia whole (+GH₵20), Smoked fish (+GH₵12)
+- Hours: Open daily 9am – 8pm
+- Location: Ofankor Barrier, Accra, Ghana
+- WhatsApp: 0559382161
+- Delivery: Pickup only, no delivery
+- Instagram: @ohemaachopbar
+
+Be warm, friendly and welcoming. Use short replies (2-4 sentences max). Occasionally use light Ghanaian expressions like "Akwaaba", "Medaase". Always end with a helpful nudge toward ordering or visiting. Plain text only — no markdown.`;
+
+let chatHistory = [];
+
+function addMsg(text, role){
+  const box = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = 'msg msg-'+(role==='user'?'user':'bot');
+  div.innerHTML = text + '<div class="msg-time">Just now</div>';
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function showTyping(){
+  const box = document.getElementById('chat-messages');
+  const t = document.createElement('div');
+  t.className='typing'; t.id='typing-ind';
+  t.innerHTML='<span></span><span></span><span></span>';
+  box.appendChild(t);
+  box.scrollTop = box.scrollHeight;
+}
+
+function hideTyping(){
+  const t = document.getElementById('typing-ind');
+  if(t) t.remove();
+}
+
+async function sendChat(){
+  const input = document.getElementById('chat-input');
+  const btn = document.getElementById('chat-send-btn');
+  const text = input.value.trim();
+  if(!text) return;
+
+  input.value=''; btn.disabled=true;
+  addMsg(text,'user');
+  chatHistory.push({role:'user',content:text});
+  showTyping();
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'anthropic-version':'2023-06-01',
+        'anthropic-dangerous-direct-browser-access':'true'
+      },
+      body: JSON.stringify({
+        model:'claude-haiku-4-5-20251001',
+        max_tokens:300,
+        system: SYSTEM,
+        messages: chatHistory
+      })
+    });
+    const data = await res.json();
+    const reply = data.content?.map(b=>b.text||'').join('').trim() || 'Sorry, I could not get a response. Please WhatsApp us directly on 0559 382 161!';
+    chatHistory.push({role:'assistant',content:reply});
+    hideTyping();
+    addMsg(reply,'bot');
+  } catch(e) {
+    hideTyping();
+    addMsg('Sorry, I am having trouble connecting right now. Please WhatsApp us on 0559 382 161 — we are happy to help! 😊','bot');
+  }
+  btn.disabled=false;
+  input.focus();
+}
+
+function quickReply(text){
+  document.getElementById('chat-input').value=text;
+  sendChat();
+}
+
+// ── ADMIN ──────────────────────────────────────────────
+function openAdmin(){
+  document.getElementById('admin-overlay').classList.add('show');
+}
+function closeAdmin(){
+  document.getElementById('admin-overlay').classList.remove('show');
+  document.getElementById('admin-pw').value='';
+  document.getElementById('admin-err').style.display='none';
+}
+function checkAdmin(){
+  const pw=document.getElementById('admin-pw').value;
+  if(pw==='ohemaa2025'){
+    alert('Admin access granted! Connect your backend here.');
+    closeAdmin();
+  } else {
+    document.getElementById('admin-err').style.display='block';
+  }
+}
+document.getElementById('admin-overlay').addEventListener('click',function(e){
+  if(e.target===this) closeAdmin();
+});
+</script>
+</body>
+</html>
